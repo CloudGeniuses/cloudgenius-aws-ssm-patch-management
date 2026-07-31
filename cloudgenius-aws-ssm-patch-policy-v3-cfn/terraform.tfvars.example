@@ -1,0 +1,25 @@
+aws_region  = "us-east-1"
+aws_profile = ""
+
+project_name = "cloudgenius-aws-ssm-patch"
+environment  = "lab"
+owner        = "CloudGenius"
+
+instance_count = 5
+instance_type  = "t3.micro"
+
+patch_target_tag_key   = "PatchGroup"
+patch_target_tag_value = "CloudGenius-Linux"
+
+# Daily scan at 01:00 UTC.
+patch_scan_schedule = "cron(0 1 * * ? *)"
+
+# Weekly installation every Sunday at 02:00 UTC.
+patch_install_schedule = "cron(0 2 ? * SUN *)"
+
+patch_reboot_option   = "RebootIfNeeded"
+patch_concurrency     = "40%"
+patch_error_threshold = "1"
+approve_after_days    = 7
+
+enable_flow_logs = true
