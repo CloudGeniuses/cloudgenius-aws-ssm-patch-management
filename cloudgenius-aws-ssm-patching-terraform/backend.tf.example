@@ -1,0 +1,13 @@
+# Rename this file to backend.tf only after creating the state bucket.
+# Replace the placeholders with your own globally unique S3 bucket name.
+# Terraform 1.10+ supports native S3 state locking with use_lockfile.
+
+terraform {
+  backend "s3" {
+    bucket       = "REPLACE-WITH-YOUR-CLOUDGENIUS-TERRAFORM-STATE-BUCKET"
+    key          = "cloudgenius/ssm-patching/terraform.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
+  }
+}
