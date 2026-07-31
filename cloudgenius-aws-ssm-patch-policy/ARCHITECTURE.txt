@@ -1,0 +1,40 @@
+CloudGenius AWS Systems Manager Modern Patch Policy Architecture
+
+AWS Region: us-east-1
+VPC: 10.20.0.0/16
+
+Public subnets:
+- 10.20.1.0/24
+- 10.20.2.0/24
+- Internet Gateway
+- One NAT Gateway in public subnet 1
+
+Private subnets:
+- 10.20.11.0/24
+- 10.20.12.0/24
+- Five Amazon Linux 2023 EC2 managed nodes
+- No public IP addresses
+- No inbound security-group rules
+
+Private connectivity:
+- SSM interface endpoint
+- ssmmessages interface endpoint
+- ec2messages interface endpoint
+- S3 gateway endpoint
+- NAT Gateway for external OS package repositories
+
+Modern patching:
+- Custom Amazon Linux 2023 patch baseline
+- AWS Systems Manager Quick Setup configuration manager
+- AWSQuickSetupType-PatchPolicy
+- Tag target: PatchGroup=CloudGenius-Linux
+- Daily scan
+- Weekly ScanAndInstall policy
+- RebootIfNeeded
+- No classic Patch Group resource
+- No Maintenance Window resources
+- No manually scheduled AWS-RunPatchBaseline task
+
+Console:
+AWS Systems Manager -> Quick Setup -> Configurations
+AWS Systems Manager -> Patch Manager
